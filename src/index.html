@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline' 'self'; img-src 'self' blob: data:; worker-src blob:; connect-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>映序 OCR · 图片与 PDF 批量转文字</title>
+<meta name="description" content="在浏览器本地批量识别图片、PDF 和 CBZ 中的中英文，框选忽略页眉页脚，导出 TXT 或 ZIP。文件无需上传。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%232659e9'/%3E%3Cpath d='M9 16v-7h7m8 0h7v7M9 24v7h7m8 0h7v-7M8 20h24' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header><nav>
+<div class="brand"><svg viewBox="0 0 40 40" width="36" fill="none"><rect width="40" height="40" rx="11" fill="#2659e9"/><path d="M9 16v-4q0-3 3-3h4m8 0h4q3 0 3 3v4M9 24v4q0 3 3 3h4m8 0h4q3 0 3-3v-4M15 16h10m-10 8h7" stroke="white" stroke-width="2.5" stroke-linecap="round"/><path stroke="#94ecff" stroke-width="2.5" stroke-linecap="round" d="M7 20h26"/></svg>映序 <b>OCR</b></div>
+<div class="grow"></div>
+<span class="local"><i data-i="shield"></i>本地处理</span>
+<button id="help"><i data-i="help"></i>使用指南</button>
+</nav></header>
+<main>
+<div id="home">
+<h1>图片与 PDF 批量转文字</h1>
+<p class="subtitle">中英文混排识别，框选一次就能跳过整批图片的页眉和页码。</p>
+<div class="box landing">
+<div id="drop">
+<svg class="art" viewBox="0 0 260 154" fill="none" aria-hidden="true">
+ <defs>
+ <linearGradient id="paperGradient" x1="0" x2=".6" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#e3edff"/></linearGradient>
+ <linearGradient id="wave" x2="0" y2="1"><stop stop-color="#68caff" stop-opacity=".06"/><stop offset="1" stop-color="#48baff" stop-opacity=".44"/></linearGradient>
+ <linearGradient id="scan"><stop stop-color="#68b3ff"/><stop offset=".5" stop-color="#244cf3"/><stop offset="1" stop-color="#68b3ff"/></linearGradient>
+ </defs>
+ <g stroke-linejoin="round"><rect x="87" y="28" width="90" height="110" rx="11" fill="#c3d9ff" stroke="#9dbdfa" transform="rotate(-16 132 83)"/>
+ <rect x="87" y="23" width="90" height="110" rx="11" fill="#9abefa" stroke="#8cb5ff" transform="rotate(14 132 83)"/>
+ <path d="M97 14h55l25 26v83q0 10-10 10H97q-10 0-10-10V24q0-10 10-10Z" fill="url(#paperGradient)" stroke="#9ebfff" stroke-width="1.6"/>
+ <path d="M152 14v17q0 9 9 9h16" fill="#cbdeff" stroke="#9ebfff"/>
+ <path d="M104 40h28M104 55h55M104 69h42M104 100h53M104 114h33" stroke="#88acff" stroke-width="5.5" stroke-linecap="round"/>
+ <path d="M63 53V40q0-10 10-10h8m103 0h8q10 0 10 10v13M63 105v13q0 10 10 10h8m103 0h8q10 0 10-10v-13" stroke="#3e73f7" stroke-linecap="round" stroke-width="3.6"/>
+ <path d="M63 49h139v36H63z" fill="url(#wave)"/><path d="M50 85h165" stroke="url(#scan)" stroke-width="4" stroke-linecap="round"/>
+ <path d="M42 28q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11" fill="#77b0ff"/><circle cx="218" cy="111" r="4" fill="#74daec"/>
+ </g></svg>
+<h2>拖放图片或文档到这里</h2>
+<p>也可以按 <kbd id="pasteKey">Ctrl</kbd> + <kbd>V</kbd> 粘贴截图</p>
+<button class="primary" id="choose"><i data-i="add"></i>选择文件</button>
+<small>支持 PNG、JPG、WebP、BMP、PDF、CBZ，每批最多 30 页</small>
+</div>
+</div>
+<div class="notice"><i data-i="lock"></i><span>文件仅在本机处理。<span id="engineInfo">首次使用需下载约 10 MB 的识别引擎和模型，PDF 组件按需加载。</span></span></div>
+</div>
+<section id="studio" hidden>
+<div class="top"><h2>批量识别 <span id="count"></span></h2><div class="grow"></div>
+<button class="outline" id="add"><i data-i="add"></i>添加文件</button><button id="clear" title="结束本批，返回文件选择页"><i data-i="restart"></i>新一轮识别</button></div>
+<div class="workspace">
+<div class="box source">
+<div class="bar viewerBar">
+  <b>图片预览</b>
+  <div class="pager"><button id="prev" aria-label="上一张"><i data-i="left"></i></button><span id="position"></span><button id="next" aria-label="下一张"><i data-i="right"></i></button></div>
+  <div class="viewControls">
+    <div class="switch">
+      <button id="fitWidth" title="按预览区宽度显示">适宽</button>
+      <button id="fitPage" title="查看完整页面">整页</button>
+    </div>
+    <div class="zoom">
+      <button id="zoomOut" title="缩小" aria-label="缩小"><i data-i="minus"></i></button>
+      <button id="actualSize" title="按原始像素显示（100%）" aria-label="按原始像素显示">100%</button>
+      <button id="zoomIn" title="放大" aria-label="放大"><i data-i="add"></i></button>
+    </div>
+  </div>
+  <button class="light" id="review" aria-pressed="false"><i data-i="expand"></i><span>大屏校对</span></button>
+</div>
+<div class="stage" id="stage" tabindex="0" role="region" aria-label="原图预览，可滚动查看，双击切换缩放">
+  <div id="sheet"><div id="canvas"><img id="photo" alt="当前识别图片" draggable="false"><div id="layers"></div></div></div>
+</div>
+<div class="edit"><button class="light" id="draw" aria-pressed="false"><i data-i="box"></i>框选忽略区域</button><button id="preset">忽略页眉页脚</button>
+<div class="grow"></div><button id="undo" aria-label="撤销上次区域修改" title="撤销上次区域修改"><i data-i="undo"></i></button><button id="reset">重置</button></div>
+<div id="edgeTools" hidden>
+ <div><button id="jumpheader" title="定位页眉">↑ 页眉</button><input id="headerSize" type="number" min="0" max="45" step="0.1" aria-label="页眉高度百分比">%</div>
+ <div><button id="jumpfooter" title="定位页脚">↓ 页脚</button><input id="footerSize" type="number" min="0" max="45" step="0.1" aria-label="页脚高度百分比">%</div>
+ <small>拖动橙线微调，填 0 取消该侧</small>
+</div>
+<div class="maskOptions"><label><input type="checkbox" id="maskFirst">识别前遮挡</label><p id="hint"></p></div>
+<p id="maskNote" hidden></p>
+<div class="under"><span id="filename"></span><small id="dimensions"></small><div class="grow"></div>
+<button id="thumbSelection" hidden></button>
+<button id="backward" title="前移一页" aria-label="前移一页"><i data-i="left"></i></button><button id="forward" title="后移一页" aria-label="后移一页"><i data-i="right"></i></button>
+<button id="remove" title="移除这张" aria-label="移除这张"><i data-i="trash"></i></button></div>
+<div class="thumbs" id="thumbs"></div>
+</div>
+<div class="box output">
+<div class="bar"><b>识别结果</b><span id="groupCount" hidden></span><div class="grow"></div><div class="switch"><button id="one" aria-pressed="true">当前页</button><button id="all" aria-pressed="false">全部</button></div></div>
+<div id="searchbar"><i data-i="search"></i><input id="search" type="search" placeholder="在全部结果中搜索" aria-label="搜索全部结果"></div>
+<div id="groupTools" hidden>
+  <label title="选择本批所有已识别图片，包括搜索未显示的图片"><input id="selectAll" type="checkbox">全选</label>
+  <span id="selectionCount" role="status"></span>
+  <button id="clearSelection">清空选择</button>
+  <button id="foldAll">全部收起</button>
+</div>
+<div id="result"></div>
+<template id="resultTemplate">
+  <section class="resultCard">
+    <div class="cardHead">
+      <label class="pick"><input class="pickPage" type="checkbox"></label>
+      <button class="pageLabel"><span class="pageNumber"></span><span class="pageName"></span></button>
+      <span class="lineCount"></span>
+      <button class="copyPage"><i data-i="copy"></i>复制</button>
+      <button class="fold"><i data-i="down"></i></button>
+    </div>
+    <div class="cardBody"></div>
+  </section>
+</template>
+<div class="copyrow"><label><input type="checkbox" id="withPage">附带文件名</label><div class="grow"></div>
+<button id="copy"><i data-i="copy"></i><span id="copyLabel">复制</span></button>
+<button class="light" id="save"><i data-i="save"></i><span id="saveLabel">导出 TXT</span></button>
+<button class="light" id="saveZip" title="每张图片生成一个同名 TXT，打包下载" hidden><i data-i="zip"></i>按图打包 ZIP</button></div>
+</div>
+</div>
+<div class="box action"><div class="grow"><b id="status" role="status"></b><p id="summary"></p><progress max="1" value="0" hidden></progress></div>
+<button id="pause" hidden>停止下载</button><button class="primary" id="start"><i data-i="scan"></i>开始识别</button></div>
+</section>
+</main>
+<input id="file" type="file" multiple accept="image/png,image/jpeg,image/webp,image/bmp,.jpe,.jfif,.pdf,.cbz" hidden>
+<dialog id="importDialog" aria-labelledby="importTitle">
+<div class="bar"><b id="importTitle">导入文档</b><div class="grow"></div><button id="cancelImport">取消导入</button></div>
+<p id="importName"></p><p id="importStatus" role="status"></p>
+<form id="rangeForm" hidden>
+<label>起始页<input id="rangeStart" type="number" required min="1"></label>
+<label>结束页<input id="rangeEnd" type="number" required min="1"></label>
+<button class="light" type="submit">导入所选页</button>
+</form></dialog>
+<dialog id="guide"><div class="bar"><h2>使用指南</h2><div class="grow"></div><button id="close" aria-label="关闭">✕</button></div>
+<p><b>1　导入文件</b><br>图片支持 PNG、JPEG、WebP 和 BMP，单张不超过 20 MB 和 1600 万像素。PDF 按页转成图片识别，CBZ 按文件名顺序读取图片，每个文档不超过 50 MB。每批最多 30 页，文档超出时可选连续页码。暂不支持加密文档。</p>
+<p><b>2　设置忽略区域</b><br>在原图上按住鼠标右键拖动，或点「框选忽略区域」后用左键或手指画框。可拖动框和圆点，点 × 移除。点「忽略页眉页脚」，分别点「↑ 页眉」「↓ 页脚」跳到相应位置，拖动橙线或输入百分比，填 0 取消一侧。<br>设置应用于全部相同比例的页面。默认即时过滤被覆盖一半及以上的文字块，复制和导出也会排除。只想跳过一行中的部分文字时，请勾选「识别前遮挡」再开始识别，框内像素会在本地识别前被遮住。调整后需重新识别，原文件不变。</p>
+<p><b>3　校对与复制</b><br>「全部」按图片分块，点文件名预览原图，点文字会自动滚动并高亮原句，字太小时会自动放大。竖版文档默认「适宽」，横版默认「整页」。可用加减按钮缩放，点百分比查看原始像素。滚轮滚动或拖动画面，双击原图可放大或恢复。点「大屏校对」并排核对原图和结果，按 Esc 退出。可折叠或单独复制每张图的全文。识别后仍可改框。搜索和折叠只影响显示。</p>
+<p><b>4　选择图片与导出</b><br>「全部」默认勾选所有已识别图片。只需几张时，点「清空选择」，再在左侧缩略图或右侧结果块勾选，两边同步。可先点「全部收起」快速挑选。「全选」包括搜索未显示的图片。底部复制、合并 TXT 和按图打包 ZIP 都按图片列表顺序处理勾选项。切到「当前页」可单独导出预览中的图片。</p>
+<p>ZIP 在本机打包，每张已识别图片对应一个同名 TXT，重名自动加序号。未完成或失败的图片会跳过。勾选「附带文件名」会在正文前加上原图片名。</p>
+<p><b>5　下一批文件</b><br>先导出需要的结果，点右上角「新一轮识别」并确认，返回首页选择新文件。「重新识别」会再次处理原来的文件。关闭页面后本次结果不会保留。使用新版 Chrome 或 Edge，需支持 WebAssembly SIMD。选图后自动准备引擎。加载中可以停止并续传，本地缓存不保存导入文件。<button id="license">开源说明</button></p></dialog>
+<div id="toast" role="alert" hidden></div>
+<script src="engine.js"></script><script src="fflate.js"></script><script src="documents.js"></script><script src="app.js"></script><script src="regions.js"></script><script src="preview.js"></script>
+</body></html>

@@ -1,0 +1,9 @@
+.cache/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+dist/*.zip
+dist/offline/
+dist/SHA256SUMS
