@@ -4,9 +4,16 @@
 
 **[打开网页版](https://yingxu-ocr.pages.dev/)**　·　[下载离线版](https://yingxu-ocr.pages.dev/downloads/ocr-offline.zip)　·　[下载静态部署包](https://yingxu-ocr.pages.dev/downloads/ocr-pages.zip)　·　[源码和预构建站点](https://yingxu-ocr.pages.dev/downloads/yingxu-ocr.zip)　·　[SHA-256 校验值](https://yingxu-ocr.pages.dev/downloads/SHA256SUMS)
 
+| 你想做什么 | 从哪里开始 |
+| --- | --- |
+| 立即识别文件 | [打开网页版](https://yingxu-ocr.pages.dev/)，点「选择文件」 |
+| 在 Windows 上断网识别 | [下载离线版](https://yingxu-ocr.pages.dev/downloads/ocr-offline.zip)，右键「全部解压」，双击 `index.html` |
+| 部署自己的站点 | [下载部署包](https://yingxu-ocr.pages.dev/downloads/ocr-pages.zip)，按下面的 Cloudflare Pages 方法直接上传 |
+| 自己维护代码和站点 | [在 GitHub 上查看项目](https://github.com/Carlosxiaoqing/yingxu-ocr)，将自己的仓库连接至 Pages，发布 `dist/site` |
+
 ## 直接使用
 
-推荐使用新版桌面 Chrome 或 Edge。网页首次导入文件时会下载约 10 MB 的 OCR 引擎和模型，PDF 组件按需下载。若网络较慢或处理敏感文件，下载离线版，解压后双击其中的 `index.html`，可以断网使用。
+推荐使用新版桌面 Chrome 或 Edge。网页首次导入文件时会下载约 10 MB 的 OCR 引擎和模型，PDF 组件按需下载。离线版已经内置模型和 PDF 组件，适合网络不稳定或需要断网操作的场景。
 
 1. **导入**　拖入文件、点「选择文件」，或按 Ctrl + V 粘贴截图。macOS 使用 ⌘ + V。
 2. **跳过重复内容**　点「忽略页眉页脚」，分别点「↑ 页眉」「↓ 页脚」定位，拖橙线或输入百分比。填 0 取消一侧。也可以按住右键拖框，或点「框选忽略区域」再用左键或手指画框。
@@ -30,7 +37,7 @@
 | PNG、JPEG、WebP、BMP | 单张最多 20 MiB、1600 万像素，单边最多 16384 像素 |
 | PDF | 单份最多 50 MiB。逐页渲染至长边 1920 像素再识别，不支持加密 PDF |
 | CBZ | 单份最多 50 MiB，按文件名自然排序读取支持的图片 |
-| 每批 | 图片和文档页合计最多 30 页。文档超出剩余额度时可选连续页码 |
+| 每批 | 图片和文档页合计最多 30 页。文档超出剩余页数时可选连续页码 |
 
 输出为纯文本，不保留表格版式，也不生成可搜索 PDF。适合清晰的横排中英文印刷体。手写、旋转、多栏、低清图片和密集表格可能有误，金额、日期和姓名请对照原件核实。
 
@@ -38,23 +45,27 @@
 
 这是一个纯静态站点。**发布目录是 `dist/site`**。仓库内已包含可部署文件，首次部署无需安装 Python 或 Node.js。无需数据库、模型服务或平台密钥。
 
-如需获取完整项目，可下载上方的源码 ZIP，或用 Git 克隆公开只读仓库。
+直接上传部署包可跳过克隆步骤。需要项目文件时，可在 GitHub 选择 **Code → Download ZIP** 并解压，或运行以下命令。
 
 ```sh
-git clone https://yingxu-ocr.pages.dev/yingxu-ocr.git
+git clone https://github.com/Carlosxiaoqing/yingxu-ocr.git
 cd yingxu-ocr
 ```
 
+GitHub 访问不便时，可从[只读镜像](https://yingxu-ocr.pages.dev/project/)获取完整项目，或运行 `git clone https://yingxu-ocr.pages.dev/yingxu-ocr.git`。
+
 ### 方法一 · Cloudflare Pages 直接上传
 
-1. 下载上方的 `ocr-pages.zip`，保持 ZIP 格式。不要选离线包或整个仓库的 ZIP。
+1. 下载 [ocr-pages.zip](https://yingxu-ocr.pages.dev/downloads/ocr-pages.zip)，保持 ZIP 格式。部署包的根目录有 `index.html`、`data/`、`404.html` 和 `_headers`。若下载了 GitHub 仓库 ZIP，请解压后只上传其中的 `dist/site` 目录。
 2. 登录 [Cloudflare](https://dash.cloudflare.com/)，在 Workers & Pages 新建 Pages 项目，选择直接上传或拖放文件。
 3. 填写自己的项目名，上传 `ocr-pages.zip`，完成部署。用生成的 HTTPS 地址打开首页。
 4. 更新时在同一 Pages 项目创建新部署，上传新版 ZIP。直接上传项目与 Git 集成项目的更新流程不同，请按需要选择。参见 [Direct Upload 官方文档](https://developers.cloudflare.com/pages/get-started/direct-upload/)。
 
 ### 方法二 · 从 Git 仓库持续部署
 
-将项目放入自己的 Git 仓库，在 Cloudflare Pages 选择连接 Git，配置如下。其他静态托管服务也可使用相同目录。
+1. 在 GitHub 项目页点 **Fork → Create fork**，或将完整项目提交到你自己的仓库。
+2. 登录 Cloudflare，在 **Workers & Pages** 中创建 Pages 项目，选择 **Connect to Git**。连接 GitHub，只授权并选择你自己的项目仓库。
+3. 按下表配置，点击 **Save and Deploy**。完成后打开分配的 HTTPS 地址，按文末清单验收。
 
 | 设置项 | 值 |
 | --- | --- |
@@ -64,11 +75,11 @@ cd yingxu-ocr
 | 构建命令 | 留空，若平台要求填写则用 `exit 0` |
 | 输出目录 | `dist/site` |
 
-该方式发布已经构建的页面。修改 `src/` 后请先按下文重新构建，并把更新后的 `dist/site` 一起提交。不要把仓库根目录、缓存或个人文件设为发布目录。
+此配置会在你的生产分支收到新提交时自动发布 `dist/site`。修改 `src/` 后请先按下文重新构建，并把更新后的 `dist/site` 一起提交。仅提交源码不会更新页面。请勿将整个仓库、缓存或个人文件设为发布目录。
 
 ### 方法三 · 本地预览或自有服务器
 
-在项目根目录运行以下命令。Windows 也可把 `python` 换成 `py`。
+在包含 `build.py` 的项目根目录打开终端，使用已安装的 Python 3 启动本地静态服务器。Windows 也可把 `python` 换成 `py`。
 
 ```sh
 python -m http.server 8080 --bind 127.0.0.1 --directory dist/site
@@ -84,14 +95,24 @@ python -m http.server 8080 --bind 127.0.0.1 --directory dist/site
 
 只在修改程序或需要从头构建时执行。建议 Python 3.11 或 3.12，首次构建需访问 PyPI、npm 和 GitHub 的公开依赖。构建脚本校验引擎、模型及第三方组件的 SHA-256。开发依赖与浏览器运行时分离。
 
+在包含 `build.py` 的目录执行与你的系统对应的一组命令。以下命令直接使用虚拟环境里的 Python，无需修改 PowerShell 执行策略。
+
+**Windows PowerShell**
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
+.\.venv\Scripts\python.exe build.py
+```
+
+如果已安装 Python 3.11，将第一行的 `-3.12` 改为 `-3.11`。
+
+**macOS / Linux**
+
 ```sh
-python -m venv .venv
-# Windows PowerShell
-.\.venv\Scripts\Activate.ps1
-# macOS / Linux 请改用下面一行
-# source .venv/bin/activate
-python -m pip install -r requirements-build.txt
-python build.py
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-build.txt
+.venv/bin/python build.py
 ```
 
 | 路径 | 内容 |
