@@ -2,7 +2,7 @@
 
 在浏览器里把图片、扫描件和 PDF 批量转成文字。适合整理课件、会议截图和扫描文档。文件和文字在本机处理，无需注册、API Key 或推理服务器。
 
-**[打开网页版](https://yingxu-ocr.pages.dev/)**　·　[下载离线版](https://yingxu-ocr.pages.dev/downloads/ocr-offline.zip)　·　[下载静态部署包](https://yingxu-ocr.pages.dev/downloads/ocr-pages.zip)　·　[SHA-256 校验值](https://yingxu-ocr.pages.dev/downloads/SHA256SUMS)
+**[打开网页版](https://yingxu-ocr.pages.dev/)**　·　[下载离线版](https://yingxu-ocr.pages.dev/downloads/ocr-offline.zip)　·　[下载静态部署包](https://yingxu-ocr.pages.dev/downloads/ocr-pages.zip)　·　[源码和预构建站点](https://yingxu-ocr.pages.dev/downloads/yingxu-ocr.zip)　·　[SHA-256 校验值](https://yingxu-ocr.pages.dev/downloads/SHA256SUMS)
 
 ## 直接使用
 
@@ -37,6 +37,13 @@
 ## 部署自己的站点
 
 这是一个纯静态站点。**发布目录是 `dist/site`**。仓库内已包含可部署文件，首次部署无需安装 Python 或 Node.js。无需数据库、模型服务或平台密钥。
+
+如需获取完整项目，可下载上方的源码 ZIP，或用 Git 克隆公开只读仓库。
+
+```sh
+git clone https://yingxu-ocr.pages.dev/yingxu-ocr.git
+cd yingxu-ocr
+```
 
 ### 方法一 · Cloudflare Pages 直接上传
 
