@@ -4,16 +4,36 @@
 
 **[打开网页版](https://yingxu-ocr.pages.dev/)**　·　[下载离线版](https://yingxu-ocr.pages.dev/downloads/ocr-offline.zip)　·　[下载静态部署包](https://yingxu-ocr.pages.dev/downloads/ocr-pages.zip)　·　[源码和预构建站点](https://yingxu-ocr.pages.dev/downloads/yingxu-ocr.zip)　·　[SHA-256 校验值](https://yingxu-ocr.pages.dev/downloads/SHA256SUMS)
 
-| 你想做什么 | 从哪里开始 |
-| --- | --- |
-| 立即识别文件 | [打开网页版](https://yingxu-ocr.pages.dev/)，点「选择文件」 |
-| 在 Windows 上断网识别 | [下载离线版](https://yingxu-ocr.pages.dev/downloads/ocr-offline.zip)，右键「全部解压」，双击 `index.html` |
-| 部署自己的站点 | [下载部署包](https://yingxu-ocr.pages.dev/downloads/ocr-pages.zip)，按下面的 Cloudflare Pages 方法直接上传 |
-| 自己维护代码和站点 | [在 GitHub 上查看项目](https://github.com/Carlosxiaoqing/yingxu-ocr)，将自己的仓库连接至 Pages，发布 `dist/site` |
+## 第一次用，怎么安装？
+
+**[打开免费网页版](https://yingxu-ocr.pages.dev/)就能用，无需安装或注册。** 建议在电脑上用新版 Chrome 或 Edge 打开，先用一张普通截图试试。第一次选择文件会下载约 10 MB 的识别引擎和模型，打开 PDF 时再按需下载相关组件。
+
+| 你想做什么 | 选哪个版本 | 怎么开始 |
+| --- | --- | --- |
+| 将照片或截图转成文字 | [网页版](https://yingxu-ocr.pages.dev/) | 拖入图片，点「开始识别」 |
+| 断网也能识别 | [离线版 ocr-offline.zip](https://yingxu-ocr.pages.dev/downloads/ocr-offline.zip) | 解压后用浏览器打开 `index.html`，步骤见下文 |
+| 给团队搭建网站 | [部署包 ocr-pages.zip](https://yingxu-ocr.pages.dev/downloads/ocr-pages.zip) | 按[站点部署步骤](#部署自己的站点)发布 |
+| 查看代码或自己修改 | [GitHub 仓库](https://github.com/Carlosxiaoqing/yingxu-ocr) | 点 **Code → Download ZIP**，解压后按下文「方法三」在本地预览。修改代码后再[从源码构建](#从源码构建) |
+
+### 离线版怎么打开
+
+1. 联网时下载上表中的 `ocr-offline.zip`。离线包已包含模型和 PDF 组件，无需安装 Python、Node.js 或浏览器插件。
+2. **Windows** 上右键点击压缩包，选择「全部解压」。**macOS** 上双击压缩包解压。如果浏览器已经解压，直接找到 `index.html`。
+3. 打开新版 Chrome 或 Edge，把解压出的 `index.html` 拖到浏览器里。保存好这个文件，下次断网时也能直接打开。
+4. 可以断开网络，拖入一张测试图，点「开始识别」。如果打开后提示资源加载失败，先核对下载的文件名。GitHub 的源码压缩包和 `ocr-pages.zip` 用于开发或部署，双击运行请用离线版。
+
+### 如何把会议照片整理成会后小结
+
+1. 将投屏照片和通知截图传到电脑。手机拍的 HEIC 照片请先转换成 JPEG 或 PNG。每批最多 30 页，单张图片不超过 20 MiB 和 1600 万像素。
+2. 把图片一起拖进页面，点「开始识别」。点结果里的文字可以定位原图，先核对人名、时间和数字。反光、手写字或斜拍的内容尤其需要核对。
+3. 切到「全部」，勾「附带文件名」。全选时点「复制全部」，只选部分图片时点「复制所选」。如果浏览器不允许复制，点「合并 TXT」保存。
+4. 映序 OCR 在浏览器本机提取文字。想让 AI 另做总结，先确认资料允许提供给所用的 AI 服务，按需脱敏，再将文字和下面的提问一起粘贴过去。
+
+> 只根据这些文字写一份简短的会后小结。合并重复照片里的信息，分别列出已确认的决定、谁在什么时候交什么、还有什么需要确认。每条附原文件名，没拍到的内容标为待确认。
+
+要填现有表格时，把表头一并给 AI，请它按列顺序输出一行，以制表符分隔，缺失的字段留空。对照原图核实后，再手动粘贴到表格。照片没有记录的口头决定需要向参会人确认。
 
 ## 直接使用
-
-推荐使用新版桌面 Chrome 或 Edge。网页首次导入文件时会下载约 10 MB 的 OCR 引擎和模型，PDF 组件按需下载。离线版已经内置模型和 PDF 组件，适合网络不稳定或需要断网操作的场景。
 
 1. **导入**　拖入文件、点「选择文件」，或按 Ctrl + V 粘贴截图。macOS 使用 ⌘ + V。
 2. **跳过重复内容**　点「忽略页眉页脚」，分别点「↑ 页眉」「↓ 页脚」定位，拖橙线或输入百分比。填 0 取消一侧。也可以按住右键拖框，或点「框选忽略区域」再用左键或手指画框。
@@ -79,10 +99,18 @@ GitHub 访问不便时，可从[只读镜像](https://yingxu-ocr.pages.dev/proje
 
 ### 方法三 · 本地预览或自有服务器
 
-在包含 `build.py` 的项目根目录打开终端，使用已安装的 Python 3 启动本地静态服务器。Windows 也可把 `python` 换成 `py`。
+在包含 `build.py` 的项目根目录打开终端，使用已安装的 Python 3 启动本地静态服务器。仓库里已有预构建的 `dist/site`，无需先运行 `build.py`。按系统选择一条命令。
+
+**Windows PowerShell**
+
+```powershell
+py -m http.server 8080 --bind 127.0.0.1 --directory dist/site
+```
+
+**macOS / Linux**
 
 ```sh
-python -m http.server 8080 --bind 127.0.0.1 --directory dist/site
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist/site
 ```
 
 访问 [http://127.0.0.1:8080/](http://127.0.0.1:8080/)。在自己的服务器上，将 `dist/site` 内的文件完整复制到静态站点根目录并启用 HTTPS。不要双击静态部署包里的 HTML，直接双击请使用离线包。
