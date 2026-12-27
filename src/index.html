@@ -48,7 +48,7 @@
 </div>
 </div>
 <div class="notice"><i data-i="lock"></i><span>文件仅在本机处理。<span id="engineInfo">首次使用需下载约 10 MB 的识别引擎和模型，PDF 组件按需加载。</span></span></div>
-<p class="resources"><a href="https://yingxu-ocr.pages.dev/project/" target="_blank" rel="noopener noreferrer">使用教程与离线版</a><a href="https://github.com/Carlosxiaoqing/yingxu-ocr" target="_blank" rel="noopener noreferrer">GitHub 源码</a></p>
+<p class="resources"><a href="https://yingxu-ocr.pages.dev/project/" target="_blank" rel="noopener noreferrer">使用教程与离线版</a><a href="https://github.com/Carlosxiaoqing/yingxu-ocr" target="_blank" rel="noopener noreferrer">GitHub 源码</a><a href="https://github.com/Carlosxiaoqing/yingxu-ocr/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 许可证</a></p>
 </div>
 <section id="studio" hidden>
 <div class="top"><h2>批量识别 <span id="count"></span></h2><div class="grow"></div>
@@ -136,7 +136,8 @@
 <p><b>3　校对与复制</b><br>「全部」按图片分块，点文件名预览原图，点文字会自动滚动并高亮原句，字太小时会自动放大。竖版文档默认「适宽」，横版默认「整页」。可用加减按钮缩放，点百分比查看原始像素。滚轮滚动或拖动画面，双击原图可放大或恢复。点「大屏校对」并排核对原图和结果，按 Esc 退出。可折叠或单独复制每张图的全文。识别后仍可改框。搜索和折叠只影响显示。</p>
 <p><b>4　选择图片与导出</b><br>「全部」默认勾选所有已识别图片。只需几张时，点「清空选择」，再在左侧缩略图或右侧结果块勾选，两边同步。可先点「全部收起」快速挑选。「全选」包括搜索未显示的图片。底部复制、合并 TXT 和按图打包 ZIP 都按图片列表顺序处理勾选项。切到「当前页」可单独导出预览中的图片。</p>
 <p>ZIP 在本机打包，每张已识别图片对应一个同名 TXT，重名自动加序号。未完成或失败的图片会跳过。勾选「附带文件名」会在正文前加上原图片名。</p>
-<p><b>5　下一批文件</b><br>先导出需要的结果，点右上角「新一轮识别」并确认，返回首页选择新文件。「重新识别」会再次处理原来的文件。关闭页面后本次结果不会保留。使用新版 Chrome 或 Edge，需支持 WebAssembly SIMD。选图后自动准备引擎。加载中可以停止并续传，本地缓存不保存导入文件。<button id="license">开源说明</button></p></dialog>
+<p><b>5　下一批文件</b><br>先导出需要的结果，点右上角「新一轮识别」并确认，返回首页选择新文件。「重新识别」会再次处理原来的文件。关闭页面后本次结果不会保留。使用新版 Chrome 或 Edge，需支持 WebAssembly SIMD。选图后自动准备引擎。加载中可以停止并续传，本地缓存不保存导入文件。</p>
+<p><b>许可证与品牌</b><br>原创代码和文档采用 MIT 许可证。映序品牌名称与标识的相关权利保留。第三方组件和模型遵循各自的许可条款。<button id="license">下载完整许可声明</button></p></dialog>
 <div id="toast" role="alert" hidden></div>
 <script src="engine.js"></script><script src="fflate.js"></script><script src="documents.js"></script><script src="app.js"></script><script src="regions.js"></script><script src="preview.js"></script>
 </body></html>

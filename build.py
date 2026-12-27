@@ -59,7 +59,10 @@ def assets():
                              '28b2362ad4ab2dc38769aa72feb535e3a9ddb3fd2a7585a05920e6393b1dc7f7')
     notices = dependency('onnx-notices', 'cf7342f7ba482ef715ae58f5f497a8d3564fa255164175aea324cd293c5701a0',
                          'https://raw.githubusercontent.com/microsoft/onnxruntime/v1.20.1/ThirdPartyNotices.txt')
-    data['licenses.txt'] = (SRC / 'licenses.txt').read_bytes() + b'\n' + notices.read_bytes()
+    data['licenses.txt'] = b'\n'.join([
+        (ROOT / 'LICENSE').read_bytes(), (ROOT / 'TRADEMARKS.md').read_bytes(),
+        (SRC / 'licenses.txt').read_bytes(), notices.read_bytes(),
+    ])
     return data
 
 
