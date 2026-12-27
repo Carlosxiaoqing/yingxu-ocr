@@ -1,8 +1,8 @@
 # 映序 OCR
 
-在浏览器里把图片、扫描件和 PDF 批量转成文字。适合整理课件、会议截图和扫描文档。文件和文字在本机处理，无需注册、API Key 或推理服务器。
+映序 OCR（Yingxu OCR）是一款免费的浏览器本地文字识别工具。把会议截图、培训课件照片或扫描版 PDF 拖进网页，就能批量提取中英文、搜索关键词并回到原图核对。无需注册，文件和识别结果留在本机。
 
-**[打开网页版](https://yingxu-ocr.pages.dev/)**　·　[下载离线版](https://yingxu-ocr.pages.dev/downloads/ocr-offline.zip)　·　[下载静态部署包](https://yingxu-ocr.pages.dev/downloads/ocr-pages.zip)　·　[源码和预构建站点](https://yingxu-ocr.pages.dev/downloads/yingxu-ocr.zip)　·　[SHA-256 校验值](https://yingxu-ocr.pages.dev/downloads/SHA256SUMS)
+**[打开网页版](https://yingxu-ocr.pages.dev/)**　·　[使用与部署指南](https://yingxu-ocr.pages.dev/project/)　·　[下载离线版](https://yingxu-ocr.pages.dev/downloads/ocr-offline.zip)　·　[下载静态部署包](https://yingxu-ocr.pages.dev/downloads/ocr-pages.zip)　·　[源码和预构建站点](https://yingxu-ocr.pages.dev/downloads/yingxu-ocr.zip)　·　[SHA-256 校验值](https://yingxu-ocr.pages.dev/downloads/SHA256SUMS)
 
 ## 第一次用，怎么安装？
 
@@ -32,6 +32,14 @@
 > 只根据这些文字写一份简短的会后小结。合并重复照片里的信息，分别列出已确认的决定、谁在什么时候交什么、还有什么需要确认。每条附原文件名，没拍到的内容标为待确认。
 
 要填现有表格时，把表头一并给 AI，请它按列顺序输出一行，以制表符分隔，缺失的字段留空。对照原图核实后，再手动粘贴到表格。照片没有记录的口头决定需要向参会人确认。
+
+## 常见问题
+
+**映序 OCR 可以离线使用吗？** 可以。在线版首次识别需要加载模型，完全断网时请使用内置模型的离线版。识别和打包都在本机完成。
+
+**能在一批截图里找到某个人名吗？** 识别后切换到「全部」，输入人名，点击匹配的文字就能回到对应原图。要让导出的文字也能追溯来源，勾选「附带文件名」。
+
+**能直接生成会议纪要吗？** 映序 OCR 负责提取和核对原文。生成纪要需要另用 AI 工具，具体提问见上面的会议照片示例。
 
 ## 直接使用
 

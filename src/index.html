@@ -3,8 +3,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline' 'self'; img-src 'self' blob: data:; worker-src blob:; connect-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
-<title>映序 OCR · 图片与 PDF 批量转文字</title>
-<meta name="description" content="在浏览器本地批量识别图片、PDF 和 CBZ 中的中英文，框选忽略页眉页脚，导出 TXT 或 ZIP。文件无需上传。">
+<title>映序 OCR - 免费图片转文字与 PDF 批量识别工具</title>
+<meta name="description" content="用映序 OCR 批量提取截图、照片和扫描版 PDF 中的中英文。无需注册，文件在浏览器本地处理。支持跳过页眉页脚、搜索文字定位原图、合并导出 TXT，也可下载离线版。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="映序 OCR">
+<meta property="og:title" content="映序 OCR - 免费图片转文字与 PDF 批量识别工具">
+<meta property="og:description" content="用映序 OCR 批量提取截图、照片和扫描版 PDF 中的中英文。无需注册，文件在浏览器本地处理。支持跳过页眉页脚、搜索文字定位原图、合并导出 TXT，也可下载离线版。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%232659e9'/%3E%3Cpath d='M9 16v-7h7m8 0h7v7M9 24v7h7m8 0h7v-7M8 20h24' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="app.css">
 </head>
@@ -18,7 +23,7 @@
 <main>
 <div id="home">
 <h1>图片与 PDF 批量转文字</h1>
-<p class="subtitle">中英文混排识别，框选一次就能跳过整批图片的页眉和页码。</p>
+<p class="subtitle">用映序 OCR 提取截图、照片和扫描件中的中英文。免费使用，无需注册。</p>
 <div class="box landing">
 <div id="drop">
 <svg class="art" viewBox="0 0 260 154" fill="none" aria-hidden="true">
@@ -43,6 +48,7 @@
 </div>
 </div>
 <div class="notice"><i data-i="lock"></i><span>文件仅在本机处理。<span id="engineInfo">首次使用需下载约 10 MB 的识别引擎和模型，PDF 组件按需加载。</span></span></div>
+<p class="resources"><a href="https://yingxu-ocr.pages.dev/project/" target="_blank" rel="noopener noreferrer">使用教程与离线版</a><a href="https://github.com/Carlosxiaoqing/yingxu-ocr" target="_blank" rel="noopener noreferrer">GitHub 源码</a></p>
 </div>
 <section id="studio" hidden>
 <div class="top"><h2>批量识别 <span id="count"></span></h2><div class="grow"></div>

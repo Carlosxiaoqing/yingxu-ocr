@@ -288,3 +288,6 @@ body.review{overflow:hidden}
  .edit{padding:4px 5px;gap:1px}
  .edit button{font-size:12px;padding:6px 5px;gap:3px}
 }
+.resources{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 24px;margin:15px 0 0;font-size:14px}
+.resources a{color:#2352b8;text-decoration:underline;text-decoration-color:#b2c7f6;text-underline-offset:4px}
+.resources a:hover,.resources a:focus-visible{color:#123886;text-decoration-color:currentColor}
